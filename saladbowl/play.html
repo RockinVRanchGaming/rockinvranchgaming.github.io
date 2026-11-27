@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salad Bowl - Rockin' V Ranch Company Gaming</title>
+<meta name="theme-color" content="#14120D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Salad Bowl">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--bg:#14120D;--panel:#201D16;--panel2:#2A261D;--ink:#F1EDE0;--muted:#AFA793;--line:#3A3629;--gold:#B89A5E;--gold2:#E0C27C;--cream:#F1E8D3;--burg:#8B1A14;--burg2:#5E100C;--green:#4E9A4A;--font:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.band{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(180deg,#000,#1a1510);border-bottom:2px solid var(--gold)}
+.band img{width:40px;height:40px;border-radius:10px}
+.band .tt{flex:1;min-width:0}.band h1{margin:0;font-size:19px;font-weight:900;color:var(--gold2);white-space:nowrap}
+.band small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;flex:0 0 auto}
+.ib svg{width:21px;height:21px;fill:none;stroke:var(--gold2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;display:flex;flex-direction:column;padding:10px 12px calc(12px + env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto;gap:10px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,#241e16,var(--panel));padding:8px 10px;text-align:center;position:relative}
+.tm.up{border:2px solid var(--gold2);box-shadow:0 0 0 2px rgba(224,194,124,.15)}
+.tm .nm{font-weight:900;font-size:16px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .pt{font-weight:900;font-size:40px;line-height:1.05;color:var(--cream)}
+.tm .rr{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.04em}
+.round{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:10px 12px;text-align:center}
+.round .rn{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:900}
+.round .rt{font-size:24px;font-weight:900;color:var(--gold2);line-height:1.15}
+.round .rd{font-size:14px;color:var(--ink);opacity:.85;margin-top:2px}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px}
+.who{text-align:center}.who .a{font-size:14px;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase}.who .b{font-size:26px;font-weight:900;color:var(--cream)}
+.clock{position:relative;width:min(56vw,230px);aspect-ratio:1}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .t{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,15vw,76px);font-weight:900;color:var(--cream);font-variant-numeric:tabular-nums}
+.clock.low .t{color:#ff8a7a}
+.big{min-height:64px;border:0;border-radius:32px;font-weight:900;font-size:22px;padding:0 26px;background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1208;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35)}
+.row{display:flex;gap:10px;width:100%}
+.got{flex:2;min-height:86px;border:0;border-radius:22px;font-weight:900;font-size:28px;background:linear-gradient(150deg,#63b65e,#2f7a2c);color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.25)}
+.skip{flex:1;min-height:86px;border:1px solid var(--line);border-radius:22px;font-weight:900;font-size:18px;background:var(--panel2);color:var(--ink)}
+.small{display:flex;gap:8px;width:100%}
+.sm{flex:1;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:800;font-size:15px;color:var(--ink)}
+.sm.warn{background:linear-gradient(150deg,#a52a21,var(--burg2));color:#fff;border-color:transparent}
+.turnpts{font-size:18px;font-weight:900;color:var(--gold2)}
+.sum{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px;text-align:center}
+.sum .h{font-size:22px;font-weight:900;color:var(--gold2)}
+.adj{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.adj button{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:28px;font-weight:900}
+.adj b{font-size:44px;font-weight:900;min-width:70px;color:var(--cream)}
+.note{font-size:14px;color:var(--muted);line-height:1.4}
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-top:2px solid var(--gold);border-radius:22px 22px 0 0;z-index:21;padding:14px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -6px 30px rgba(0,0,0,.7)}
+.sheet .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.sheet h2{margin:0;font-size:22px;font-weight:900;color:var(--gold2);flex:1}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:18px}
+.cap{margin:14px 0 6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:900}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.li>span{flex:1;font-weight:800}
+.li input[type=text]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 17px var(--font);padding:0 10px;width:100%}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:var(--panel);padding:10px 12px;font-weight:800;font-size:15px;color:var(--muted);min-width:44px}
+.seg button[aria-pressed=true]{background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1208}
+.tw{display:flex;gap:8px}.tw input{flex:1}
+.plist{font-size:14px;color:var(--muted);margin-top:4px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:26px;margin-top:12px;font-weight:900;font-size:18px;background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1208}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn.dng{background:linear-gradient(150deg,#b4261c,var(--burg2));color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;font-weight:800}th{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}td.l{text-align:left}td input{width:64px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:900 18px var(--font);text-align:center}
+.rule p{margin:6px 0;line-height:1.45}.rule b{color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000;color:var(--cream);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;z-index:30;display:flex;gap:12px;align-items:center;font-weight:800;max-width:calc(100vw - 20px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.toast button{border:0;background:var(--gold2);color:#1a1208;border-radius:10px;padding:8px 12px;font-weight:900;white-space:nowrap}
+.flash{animation:fl .35s}@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+#splash{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .4s}#splash img{width:min(56vw,220px);border-radius:28px;box-shadow:0 0 0 3px var(--gold),0 10px 40px rgba(0,0,0,.8)}#splash.go{opacity:0;pointer-events:none}
+.sm:disabled{opacity:.4}
+@media (orientation:portrait) and (max-height:740px){
+  main{gap:7px;padding-top:7px}.tm{padding:5px 8px}.tm .pt{font-size:32px}.round{padding:6px 10px}.round .rt{font-size:20px}.round .rd{font-size:13px}
+  .stage{gap:8px;min-height:0}.clock{width:min(40vw,150px)}.clock .t{font-size:clamp(40px,12vw,56px)}.got,.skip{min-height:68px}.big{min-height:56px;font-size:20px}.sm{min-height:42px}.who .b{font-size:22px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  main{max-width:none;display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto 1fr;gap:8px;padding-top:6px}
+  .score{grid-column:1;grid-row:1}.round{grid-column:1;grid-row:2}.stage{grid-column:2;grid-row:1/4;min-height:0}
+  .clock{width:min(34vh,170px)}.got,.skip{min-height:64px}.band{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.band img{width:32px;height:32px}.tm .pt{font-size:32px}.round .rt{font-size:20px}
+}
+</style></head><body>
+<div id="splash" aria-hidden="true"><img src="icon-512.png" alt=""></div>
+<header class="band"><img src="icon-192.png" alt=""><div class="tt"><h1>Salad Bowl</h1><small>Rockin' V Ranch Company Gaming</small></div>
+  <button class="ib" id="bScores" type="button" aria-label="Scoreboard"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/></svg></button>
+  <button class="ib" id="bSet" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+<main>
+  <section class="score" id="score"></section>
+  <section class="round" id="round"></section>
+  <section class="stage" id="stage"></section>
+</main>
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet" hidden role="dialog" aria-modal="true"></section>
+<div id="toast" class="toast" hidden><span id="toastmsg"></span><button type="button" id="undo" hidden>Undo</button></div>
+<script src="../records/rvbook.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var K = 'rv-saladbowl-v1', KS = 'rv-saladbowl-set-v1';
+  var ROUNDS = [
+    { t: 'Describe it', d: 'Say anything but the word itself. No "sounds like," no spelling.' },
+    { t: 'Act it out', d: 'Charades. No words, no sounds.' },
+    { t: 'One word', d: 'Exactly one word. Make it count.' },
+    { t: 'Sounds only', d: 'Noises and sound effects. No real words.' },
+    { t: 'Under a sheet', d: 'Act it out under a blanket or sheet.' }
+  ];
+  function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var set = load(KS) || {};
+  if (!set.secs) set.secs = 60; if (!set.rounds) set.rounds = 3; if (set.voice === undefined) set.voice = true; if (set.buzz === undefined) set.buzz = true;
+  function blank() {
+    var names = set.teams || ['Team 1', 'Team 2'], players = set.players || [[], []];
+    return { teams: names.slice(0, 2), players: players.slice(0, 2).map(function (p) { return p.slice(); }), pts: [[], []], round: 0, up: 0, pidx: [0, 0],
+      phase: 'ready', left: set.secs, endsAt: 0, turnPts: 0, turnSkips: 0, carry: false, over: false, bookId: null, started: Date.now() };
+  }
+  var G = load(K); if (!G || !G.teams || !Array.isArray(G.pts)) G = blank();
+  var hist = [];
+  function save() { store(K, G); }
+  function snap() { hist.push(JSON.stringify(G)); if (hist.length > 60) hist.shift(); }
+  function total(t) { return G.pts[t].reduce(function (a, b) { return a + (b || 0); }, 0); }
+  function roundPts(t, r) { return G.pts[t][r] || 0; }
+  function addPts(t, r, n) { while (G.pts[t].length <= r) G.pts[t].push(0); G.pts[t][r] = Math.max(0, (G.pts[t][r] || 0) + n); }
+  function curPlayer(t) { var ps = G.players[t] || []; return ps.length ? ps[G.pidx[t] % ps.length] : ''; }
+
+  /* ---------- speech, buzz, sound ---------- */
+  var spOK = false, ac = null;
+  function unlock() { if (spOK) return; spOK = true; try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
+  document.addEventListener('pointerdown', unlock, { once: false, passive: true });
+  function say(t) { if (!set.voice || !spOK) return; try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 1.02; speechSynthesis.speak(u); } catch (e) {} }
+  function tone(f, d, type, vol) { try { if (!ac) return; var o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.value = vol || 0.15; o.connect(g); g.connect(ac.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d); o.stop(ac.currentTime + d + 0.02); } catch (e) {} }
+  function buzz(ms) { if (set.buzz && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
+  function horn() { tone(196, 0.9, 'sawtooth', 0.22); setTimeout(function () { tone(147, 0.9, 'sawtooth', 0.22); }, 120); buzz([300, 120, 300]); }
+  var wake = null; function wakeOn() { try { if (navigator.wakeLock && !wake) navigator.wakeLock.request('screen').then(function (w) { wake = w; w.addEventListener('release', function () { wake = null; }); }).catch(function () {}); } catch (e) {} }
+  function wakeOff() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+
+  /* ---------- timer ---------- */
+  var tick = null, warned = false;
+  function secsLeft() { return G.phase === 'running' ? Math.max(0, Math.ceil((G.endsAt - Date.now()) / 1000)) : G.left; }
+  function startTick() { clearInterval(tick); tick = setInterval(onTick, 200); }
+  function onTick() {
+    if (G.phase !== 'running') { clearInterval(tick); return; }
+    var s = secsLeft(); paintClock();
+    if (s <= 10 && !warned) { warned = true; say('Ten seconds'); tone(880, 0.12); }
+    if (s <= 5 && s > 0) { var k = 'b' + s; if (onTick.last !== k) { onTick.last = k; tone(988, 0.08); } }
+    if (s <= 0) timeUp();
+  }
+  function timeUp() {
+    clearInterval(tick); G.left = 0; G.phase = 'summary'; save(); horn(); say('Time! ' + G.turnPts + (G.turnPts === 1 ? ' point' : ' points') + ' for ' + G.teams[G.up] + '.'); wakeOff(); render();
+  }
+
+  /* ---------- actions ---------- */
+  function startTurn() {
+    unlock(); snap();
+    var s = G.carry && G.left > 0 ? G.left : set.secs; G.carry = false;
+    G.left = s; G.endsAt = Date.now() + s * 1000; G.phase = 'running'; G.turnPts = 0; G.turnSkips = 0; warned = s <= 10; save();
+    tone(660, 0.12); setTimeout(function () { tone(990, 0.16); }, 130); buzz(60); wakeOn(); startTick(); render();
+  }
+  function gotIt() { if (G.phase !== 'running') return; snap(); addPts(G.up, G.round, 1); G.turnPts++; save(); tone(1175, 0.09); buzz(25); render(); var el = $('pts' + G.up); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+  function skipIt() { if (G.phase !== 'running') return; G.turnSkips++; tone(330, 0.1, 'triangle'); buzz(15); render(); }
+  function pause() { if (G.phase !== 'running') return; G.left = secsLeft(); G.phase = 'paused'; clearInterval(tick); save(); wakeOff(); render(); }
+  function resume() { if (G.phase !== 'paused') return; G.endsAt = Date.now() + G.left * 1000; G.phase = 'running'; save(); wakeOn(); startTick(); render(); }
+  function bowlEmpty() {
+    if (G.phase !== 'running' && G.phase !== 'paused') return; snap();
+    var left = secsLeft(); clearInterval(tick); wakeOff();
+    if (G.round + 1 >= set.rounds) { G.left = 0; finish(); return; }
+    G.round++; G.left = left; G.carry = left > 0; G.phase = 'between'; save(); horn();
+    say('Bowl is empty! ' + G.turnPts + (G.turnPts === 1 ? ' point' : ' points') + ' for ' + G.teams[G.up] + '. Round ' + (G.round + 1) + ', ' + ROUNDS[G.round].t + '.' + (G.carry ? ' ' + curPlayerOrTeam() + ', you still have ' + left + ' seconds.' : ''));
+    render();
+  }
+  function curPlayerOrTeam() { return curPlayer(G.up) || G.teams[G.up]; }
+  function nextTeam() {
+    snap(); if (G.players[G.up] && G.players[G.up].length) G.pidx[G.up]++;
+    G.up = 1 - G.up; G.phase = 'ready'; G.left = set.secs; G.turnPts = 0; G.turnSkips = 0; save();
+    say(G.teams[G.up] + ', you’re up.' + (curPlayer(G.up) ? ' ' + curPlayer(G.up) + ' is giving clues.' : '')); render();
+  }
+  function afterBetween() { /* same clue giver keeps going into the new round with leftover time */ startTurn(); }
+  function finish() {
+    G.over = true; G.phase = 'over'; save(); bookSave(); horn();
+    var a = total(0), b = total(1), w = a === b ? -1 : (a > b ? 0 : 1);
+    say('Game over! ' + (w < 0 ? 'It’s a tie at ' + a + '.' : G.teams[w] + ' wins, ' + Math.max(a, b) + ' to ' + Math.min(a, b) + '.'));
+    render();
+  }
+  function bookSave() {
+    try { if (typeof RVBook === 'undefined') return; var a = total(0), b = total(1);
+      var ps = [{ name: G.teams[0], score: a, won: a >= b }, { name: G.teams[1], score: b, won: b >= a }];
+      if (G.bookId) RVBook.updateGame(G.bookId, { players: ps }); else { var g = RVBook.addGame({ game: 'saladbowl', title: 'Salad Bowl', players: ps, meta: { rounds: set.rounds, secs: set.secs, members: G.players } }); if (g) G.bookId = g.id; }
+      save(); } catch (e) {}
+  }
+  function newGame() {
+    var old = JSON.stringify(G), had = G.pts[0].length || G.pts[1].length;
+    if (had && !G.over && (total(0) || total(1))) bookSave();
+    clearInterval(tick); wakeOff(); G = blank(); hist = []; save(); render();
+    toast('New game', function () { G = JSON.parse(old); save(); render(); });
+  }
+  function undo() { if (!hist.length) return; var cur = G.phase; G = JSON.parse(hist.pop()); if (G.phase === 'running') { G.endsAt = Date.now() + G.left * 1000; G.phase = 'paused'; } clearInterval(tick); save(); render(); toast('Undone'); }
+
+  /* ---------- render ---------- */
+  function render() {
+    var h = '', t;
+    for (t = 0; t < 2; t++) {
+      var rr = []; for (var r = 0; r < set.rounds; r++) rr.push(roundPts(t, r));
+      h += '<div class="tm' + (G.up === t && !G.over ? ' up' : '') + '"><div class="nm">' + esc(G.teams[t]) + '</div><div class="pt" id="pts' + t + '">' + total(t) + '</div><div class="rr">' + rr.join(' · ') + '</div></div>';
+    }
+    $('score').innerHTML = h;
+    var R = ROUNDS[Math.min(G.round, ROUNDS.length - 1)];
+    $('round').innerHTML = G.over ? '<div class="rn">Final</div><div class="rt">Game over</div>' : '<div class="rn">Round ' + (G.round + 1) + ' of ' + set.rounds + '</div><div class="rt">' + esc(R.t) + '</div><div class="rd">' + esc(R.d) + '</div>';
+    var st = '', who = curPlayer(G.up);
+    var whoHtml = '<div class="who"><div class="a">' + esc(G.teams[G.up]) + '</div><div class="b">' + (who ? esc(who) + ' gives clues' : 'You’re up') + '</div></div>';
+    if (G.phase === 'ready') st = whoHtml + clockHtml(set.secs) + '<button class="big" type="button" id="aStart">Start ' + set.secs + 's</button>' + smallRow(true);
+    else if (G.phase === 'running' || G.phase === 'paused') st = '<div class="turnpts">This turn: ' + G.turnPts + '</div>' + clockHtml(secsLeft()) +
+      '<div class="row"><button class="skip" type="button" id="aSkip">Skip</button><button class="got" type="button" id="aGot">Got it!</button></div>' +
+      '<div class="small"><button class="sm" type="button" id="aPause">' + (G.phase === 'paused' ? 'Resume' : 'Pause') + '</button><button class="sm warn" type="button" id="aEmpty">Bowl’s empty</button><button class="sm" type="button" id="aUndo">Undo</button></div>';
+    else if (G.phase === 'summary') st = '<div class="sum"><div class="h">Time!</div><div class="note">' + esc(G.teams[G.up]) + ' this turn' + (G.turnSkips ? ' (' + G.turnSkips + ' skipped)' : '') + '</div><div class="adj"><button type="button" id="aMinus">−</button><b>' + G.turnPts + '</b><button type="button" id="aPlus">+</button></div><div class="note">Missed a tap? Fix it here before you pass the bowl.</div></div><button class="big" type="button" id="aNext">Pass to ' + esc(G.teams[1 - G.up]) + '</button>';
+    else if (G.phase === 'between') st = '<div class="sum"><div class="h">Bowl’s empty!</div><div class="note">Put every slip back in the bowl.<br>Round ' + (G.round + 1) + ': <b style="color:var(--gold2)">' + esc(ROUNDS[G.round].t) + '</b></div>' + (G.carry ? '<div class="note" style="margin-top:6px">' + esc(curPlayerOrTeam()) + ' keeps going with <b style="color:var(--cream)">' + G.left + 's</b> left.</div>' : '') + '</div>' +
+      (G.carry ? '<button class="big" type="button" id="aCont">Keep going</button>' : '<button class="big" type="button" id="aNextR">Pass to ' + esc(G.teams[1 - G.up]) + '</button>') + smallRow(false);
+    else if (G.phase === 'over') { var a = total(0), b = total(1), w = a === b ? -1 : (a > b ? 0 : 1);
+      st = '<div class="sum"><div class="h">' + (w < 0 ? 'It’s a tie!' : '♛ ' + esc(G.teams[w]) + ' wins!') + '</div><div class="note">' + a + ' to ' + b + '. Saved to the record book.</div></div><button class="big" type="button" id="aNew">New game</button><button class="sm" type="button" id="aBook" style="flex:0;min-width:200px">Open the record book</button>'; }
+    $('stage').innerHTML = st; paintClock();
+  }
+  function smallRow(showEmpty) { return '<div class="small"><button class="sm" type="button" id="aUndo"' + (hist.length ? '' : ' disabled') + '>Undo</button></div>'; }
+  function clockHtml(s) { return '<div class="clock" id="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#2A261D" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#E0C27C" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="t" id="clockT">' + fmt(s) + '</div></div>'; }
+  function fmt(s) { return s >= 60 ? Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) : String(s); }
+  function paintClock() {
+    var c = $('clock'); if (!c) return; var s = (G.phase === 'ready') ? set.secs : secsLeft(), full = (G.phase === 'ready') ? set.secs : Math.max(set.secs, G.left || 0, s);
+    $('clockT').textContent = fmt(s); var frac = full ? s / Math.max(set.secs, 1) : 0; if (frac > 1) frac = 1;
+    $('arc').setAttribute('stroke-dashoffset', String(276.46 * (1 - frac))); $('arc').setAttribute('stroke', s <= 10 && G.phase !== 'ready' ? '#ff8a7a' : '#E0C27C');
+    c.classList.toggle('low', s <= 10 && G.phase !== 'ready');
+  }
+
+  /* ---------- sheets ---------- */
+  function openSheet(h) { $('sheet').innerHTML = h; $('sheet').hidden = false; $('scrim').hidden = false; }
+  function closeSheet() { $('sheet').hidden = true; $('scrim').hidden = true; }
+  $('scrim').addEventListener('click', closeSheet);
+  function segBtns(attr, opts, cur) { return '<div class="seg">' + opts.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (String(o[0]) === String(cur) ? 'true' : 'false') + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
+  function settingsSheet() {
+    var h = '<div class="top"><h2>Settings</h2><button class="x" type="button" data-close>&#10005;</button></div>' +
+      '<button class="btn sec" type="button" id="sRules" style="margin-top:0">How to play &amp; scoring</button>' +
+      '<div class="cap">Teams &amp; players</div>';
+    for (var t = 0; t < 2; t++) h += '<div class="li" style="display:block"><input type="text" id="tn' + t + '" maxlength="20" value="' + esc(G.teams[t]) + '" aria-label="Team ' + (t + 1) + ' name"><input type="text" id="tp' + t + '" style="margin-top:6px" placeholder="Players, separated by commas (optional)" value="' + esc((G.players[t] || []).join(', ')) + '" aria-label="Team ' + (t + 1) + ' players"><div class="plist">Clue givers take turns in this order.</div></div>';
+    h += '<button class="btn" type="button" id="sTeams">Save teams</button>' +
+      '<div class="cap">Turn length</div><div class="li"><span>Seconds per turn</span>' + segBtns('data-secs', [[30, '30'], [45, '45'], [60, '60'], [90, '90']], set.secs) + '</div>' +
+      '<div class="cap">Rounds</div><div class="li"><span>How many rounds</span>' + segBtns('data-rounds', [[3, '3'], [4, '4'], [5, '5']], set.rounds) + '</div>' +
+      '<div class="note">3 = Describe, Act, One word. 4 adds Sounds only. 5 adds Under a sheet.</div>' +
+      '<div class="cap">Sound</div><div class="li"><span>Voice callouts</span>' + segBtns('data-voice', [[1, 'On'], [0, 'Off']], set.voice ? 1 : 0) + '</div>' +
+      '<div class="li"><span>Buzz</span>' + segBtns('data-buzz', [[1, 'On'], [0, 'Off']], set.buzz ? 1 : 0) + '</div>' +
+      '<div class="cap">Game</div><button class="btn sec" type="button" id="sBook" style="margin-top:0">Record book</button><button class="btn dng" type="button" id="sNew">New game</button>';
+    openSheet(h);
+  }
+  function rulesSheet() {
+    openSheet('<div class="top"><h2>How to play</h2><button class="x" type="button" data-close>&#10005;</button></div><div class="rule">' +
+      '<p><b>Set up.</b> Everyone writes 3 to 5 words or names on slips of paper (people, movies, things, inside jokes), folds them and drops them in a bowl. Split into two teams.</p>' +
+      '<p><b>A turn.</b> One clue giver draws slips and tries to get their own team to guess as many as possible before the timer runs out. Tap <b>Got it!</b> for each one guessed (that slip stays out of the bowl). Tap <b>Skip</b> to pass one; put it back in the bowl. When time’s up, pass the bowl to the other team.</p>' +
+      '<p><b>Rounds.</b> The same slips are used every round. When the bowl is empty, tap <b>Bowl’s empty</b>, put every slip back, and the next round starts with the same clue giver using whatever time they had left.</p>' +
+      '<p><b>1. Describe it:</b> say anything but the word. <b>2. Act it out:</b> charades, no sounds. <b>3. One word:</b> exactly one word. Optional <b>4. Sounds only</b> and <b>5. Under a sheet</b>.</p>' +
+      '<p><b>Scoring.</b> One point per slip guessed. Highest total after the last round wins. Missed a tap? Fix it on the Time! screen, or tap the scoreboard button to edit any round.</p></div>');
+  }
+  function scoresSheet() {
+    var h = '<div class="top"><h2>Scoreboard</h2><button class="x" type="button" data-close>&#10005;</button></div><table><tr><th>Round</th><th>' + esc(G.teams[0]) + '</th><th>' + esc(G.teams[1]) + '</th></tr>';
+    for (var r = 0; r < set.rounds; r++) h += '<tr><td class="l">' + (r + 1) + '. ' + esc(ROUNDS[r].t) + '</td><td><input type="number" inputmode="numeric" data-ed="0:' + r + '" value="' + roundPts(0, r) + '"></td><td><input type="number" inputmode="numeric" data-ed="1:' + r + '" value="' + roundPts(1, r) + '"></td></tr>';
+    h += '<tr><td class="l">Total</td><td style="font-size:22px">' + total(0) + '</td><td style="font-size:22px">' + total(1) + '</td></tr></table><button class="btn" type="button" id="edSave">Save changes</button>';
+    if (!G.over) h += '<button class="btn sec" type="button" id="edEnd">End game now</button>';
+    openSheet(h);
+  }
+  var toastT = null, undoFn = null;
+  function toast(m, fn) { $('toastmsg').textContent = m; undoFn = fn || null; $('undo').hidden = !fn; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { $('toast').hidden = true; }, fn ? 5000 : 2000); }
+  $('undo').addEventListener('click', function () { if (undoFn) undoFn(); undoFn = null; $('toast').hidden = true; });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return; var id = b.id;
+    if (b.hasAttribute('data-close')) { closeSheet(); return; }
+    if (id === 'aStart' || id === 'aCont') { startTurn(); return; }
+    if (id === 'aGot') { gotIt(); return; }
+    if (id === 'aSkip') { skipIt(); return; }
+    if (id === 'aPause') { G.phase === 'paused' ? resume() : pause(); return; }
+    if (id === 'aEmpty') { bowlEmpty(); return; }
+    if (id === 'aUndo') { undo(); return; }
+    if (id === 'aPlus' || id === 'aMinus') { var d = id === 'aPlus' ? 1 : -1; if (d < 0 && G.turnPts <= 0) return; snap(); G.turnPts += d; addPts(G.up, G.round, d); save(); render(); return; }
+    if (id === 'aNext' || id === 'aNextR') { nextTeam(); return; }
+    if (id === 'aNew' || id === 'sNew') { closeSheet(); newGame(); return; }
+    if (id === 'aBook' || id === 'sBook') { location.href = '../records/play.html?game=saladbowl'; return; }
+    if (id === 'bSet') { settingsSheet(); return; }
+    if (id === 'bScores') { scoresSheet(); return; }
+    if (id === 'sRules') { rulesSheet(); return; }
+    if (id === 'sTeams') {
+      for (var t = 0; t < 2; t++) { G.teams[t] = ($('tn' + t).value.trim() || ('Team ' + (t + 1))).slice(0, 20); G.players[t] = $('tp' + t).value.split(',').map(function (x) { return x.trim().slice(0, 20); }).filter(Boolean); }
+      set.teams = G.teams.slice(); set.players = G.players.map(function (p) { return p.slice(); }); store(KS, set); save(); render(); toast('Teams saved'); closeSheet(); return;
+    }
+    if (b.hasAttribute('data-secs')) { set.secs = +b.getAttribute('data-secs'); store(KS, set); if (G.phase === 'ready') G.left = set.secs; save(); render(); settingsSheet(); return; }
+    if (b.hasAttribute('data-rounds')) { set.rounds = +b.getAttribute('data-rounds'); store(KS, set); render(); settingsSheet(); return; }
+    if (b.hasAttribute('data-voice')) { set.voice = b.getAttribute('data-voice') === '1'; store(KS, set); settingsSheet(); return; }
+    if (b.hasAttribute('data-buzz')) { set.buzz = b.getAttribute('data-buzz') === '1'; store(KS, set); settingsSheet(); return; }
+    if (id === 'edSave') { snap(); Array.prototype.forEach.call(document.querySelectorAll('[data-ed]'), function (i) { var p = i.getAttribute('data-ed').split(':'), v = Math.max(0, parseInt(i.value, 10) || 0); while (G.pts[+p[0]].length <= +p[1]) G.pts[+p[0]].push(0); G.pts[+p[0]][+p[1]] = v; }); if (G.over) bookSave(); save(); render(); closeSheet(); toast('Scores updated', function () { undo(); }); return; }
+    if (id === 'edEnd') { if (b.getAttribute('data-armed')) { closeSheet(); clearInterval(tick); finish(); } else { b.setAttribute('data-armed', '1'); b.textContent = 'Tap again to end the game'; } return; }
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && G.phase === 'running') { onTick(); if (G.phase === 'running') wakeOn(); } });
+
+  if (G.phase === 'running') { if (secsLeft() <= 0) timeUp(); else startTick(); }
+  render();
+  setTimeout(function () { $('splash').classList.add('go'); setTimeout(function () { var s = $('splash'); if (s) s.parentNode.removeChild(s); }, 450); }, 900);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body></html>
