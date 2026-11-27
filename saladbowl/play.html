@@ -64,12 +64,23 @@ main{flex:1;display:flex;flex-direction:column;padding:10px 12px calc(12px + env
 .btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn.dng{background:linear-gradient(150deg,#b4261c,var(--burg2));color:#fff}
 table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center;font-weight:800}th{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase}td.l{text-align:left}td input{width:64px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:900 18px var(--font);text-align:center}
 .rule p{margin:6px 0;line-height:1.45}.rule b{color:var(--gold2)}
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000;color:var(--cream);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;z-index:30;display:flex;gap:12px;align-items:center;font-weight:800;max-width:calc(100vw - 20px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.toast{width:max-content;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000;color:var(--cream);border:1px solid var(--gold);border-radius:14px;padding:10px 14px;z-index:30;display:flex;gap:12px;align-items:center;font-weight:800;max-width:calc(100vw - 20px);box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .toast button{border:0;background:var(--gold2);color:#1a1208;border-radius:10px;padding:8px 12px;font-weight:900;white-space:nowrap}
 .flash{animation:fl .35s}@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 #splash{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .4s}#splash img{width:min(56vw,220px);border-radius:28px;box-shadow:0 0 0 3px var(--gold),0 10px 40px rgba(0,0,0,.8)}#splash.go{opacity:0;pointer-events:none}
 .sm:disabled{opacity:.4}
+.word{width:100%;min-height:120px;border-radius:20px;border:2px solid var(--gold);background:linear-gradient(160deg,#2b2419,#17130e);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.word .w{font-size:clamp(28px,9vw,44px);font-weight:900;color:var(--cream);line-height:1.1;word-break:break-word}
+.word .c{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.bowlline{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--muted);font-weight:800}
+.bowlline b{color:var(--gold2)}.bowlline button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;color:var(--ink)}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.themes button{min-height:56px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-weight:900;font-size:16px;color:var(--ink);padding:6px 8px}
+.themes button[aria-pressed=true]{background:linear-gradient(150deg,var(--gold2),var(--gold));color:#1a1208;border-color:transparent}
+.themes button small{display:block;font-size:11px;font-weight:800;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+.themes .wide{grid-column:1/-1}
 @media (orientation:portrait) and (max-height:740px){
+  .word{min-height:92px;padding:10px}.word .w{font-size:clamp(24px,8vw,34px)}
   main{gap:7px;padding-top:7px}.tm{padding:5px 8px}.tm .pt{font-size:32px}.round{padding:6px 10px}.round .rt{font-size:20px}.round .rd{font-size:13px}
   .stage{gap:8px;min-height:0}.clock{width:min(40vw,150px)}.clock .t{font-size:clamp(40px,12vw,56px)}.got,.skip{min-height:68px}.big{min-height:56px;font-size:20px}.sm{min-height:42px}.who .b{font-size:22px}
 }
@@ -77,7 +88,15 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   main{max-width:none;display:grid;grid-template-columns:1fr 1.3fr;grid-template-rows:auto auto 1fr;gap:8px;padding-top:6px}
   .score{grid-column:1;grid-row:1}.round{grid-column:1;grid-row:2}.stage{grid-column:2;grid-row:1/4;min-height:0}
   .clock{width:min(34vh,170px)}.got,.skip{min-height:64px}.band{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}.band img{width:32px;height:32px}.tm .pt{font-size:32px}.round .rt{font-size:20px}
+}@media (orientation:portrait) and (max-height:620px){
+  .round .rd{display:none}.clock{width:min(32vw,112px)}.clock .t{font-size:40px}.word{min-height:64px;padding:8px}.word .w{font-size:24px}.word .c{font-size:11px;margin-top:3px}
+  .got,.skip{min-height:58px}.got{font-size:24px}.who .a{font-size:12px}.who .b{font-size:18px}.stage{gap:6px}.big{min-height:50px;font-size:18px}.sm{min-height:38px}.tm .pt{font-size:28px}
 }
+@media (orientation:landscape) and (max-height:520px){
+  .round .rd{display:none}.stage{gap:6px;justify-content:flex-start}.word{min-height:0;padding:6px 10px}.word .w{font-size:26px}.word .c{margin-top:2px;font-size:11px}
+  .clock{width:min(26vh,96px)}.clock .t{font-size:34px}.got,.skip{min-height:54px}.sm{min-height:38px}.big{min-height:48px;font-size:18px}.who .b{font-size:18px}
+}
+
 </style></head><body>
 <div id="splash" aria-hidden="true"><img src="icon-512.png" alt=""></div>
 <header class="band"><img src="icon-192.png" alt=""><div class="tt"><h1>Salad Bowl</h1><small>Rockin' V Ranch Company Gaming</small></div>
@@ -109,13 +128,15 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var set = load(KS) || {};
-  if (!set.secs) set.secs = 60; if (!set.rounds) set.rounds = 3; if (set.voice === undefined) set.voice = true; if (set.buzz === undefined) set.buzz = true;
+  if (!set.secs) set.secs = 60; if (!set.rounds) set.rounds = 3; if (set.voice === undefined) set.voice = true; if (set.buzz === undefined) set.buzz = true; if (set.wake === undefined) set.wake = true; if (!set.count) set.count = 40;
   function blank() {
     var names = set.teams || ['Team 1', 'Team 2'], players = set.players || [[], []];
     return { teams: names.slice(0, 2), players: players.slice(0, 2).map(function (p) { return p.slice(); }), pts: [[], []], round: 0, up: 0, pidx: [0, 0],
-      phase: 'ready', left: set.secs, endsAt: 0, turnPts: 0, turnSkips: 0, carry: false, over: false, bookId: null, started: Date.now() };
+      phase: 'ready', left: set.secs, endsAt: 0, turnPts: 0, turnSkips: 0, carry: false, over: false, bookId: null, started: Date.now(),
+      mode: set.mode || 'paper', words: [], bowl: [], cur: '', theme: '' };
   }
   var G = load(K); if (!G || !G.teams || !Array.isArray(G.pts)) G = blank();
+  if (!G.mode) { G.mode = 'paper'; G.words = []; G.bowl = []; G.cur = ''; G.theme = ''; }
   var hist = [];
   function save() { store(K, G); }
   function snap() { hist.push(JSON.stringify(G)); if (hist.length > 60) hist.shift(); }
@@ -123,6 +144,28 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   function roundPts(t, r) { return G.pts[t][r] || 0; }
   function addPts(t, r, n) { while (G.pts[t].length <= r) G.pts[t].push(0); G.pts[t][r] = Math.max(0, (G.pts[t][r] || 0) + n); }
   function curPlayer(t) { var ps = G.players[t] || []; return ps.length ? ps[G.pidx[t] % ps.length] : ''; }
+
+  /* ---------- digital bowl: word lists from words.json (updated on the site, cached for offline) ---------- */
+  var KW = 'rv-saladbowl-words-v1', WL = load(KW);
+  function fetchWords() { try { fetch('words.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (o) { if (o && Array.isArray(o.themes)) { WL = o; store(KW, o); } }).catch(function () {}); } catch (e) {} }
+  fetchWords();
+  function month() { return new Date().getMonth() + 1; }
+  function seasonNow() { return WL && WL.seasonal ? WL.seasonal.filter(function (t) { return (t.months || []).indexOf(month()) >= 0; }) : []; }
+  function themeList() { return WL ? seasonNow().concat(WL.themes || []) : []; }
+  function poolFor(id) {
+    if (!WL) return [];
+    if (id === 'mix') { var all = []; (WL.themes || []).concat(seasonNow()).forEach(function (t) { all = all.concat(t.words); }); return all; }
+    var t = themeList().filter(function (x) { return x.id === id; })[0]; return t ? t.words.slice() : [];
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function fillBowl(id, n) {
+    var seen = {}, pool = shuffle(poolFor(id)).filter(function (w) { var k = w.toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+    G.words = pool.slice(0, n); G.bowl = shuffle(G.words.slice()); G.cur = ''; G.mode = 'digital';
+    G.theme = id === 'mix' ? 'No theme' : (themeList().filter(function (x) { return x.id === id; })[0] || {}).name || '';
+    set.mode = 'digital'; store(KS, set); save();
+  }
+  function draw() { if (!G.bowl.length) { G.cur = ''; return; } var c = G.bowl.filter(function (w) { return w !== G.cur; }); if (!c.length) c = G.bowl; G.cur = c[Math.floor(Math.random() * c.length)]; }
+  function digital() { return G.mode === 'digital' && G.words.length > 0; }
 
   /* ---------- speech, buzz, sound ---------- */
   var spOK = false, ac = null;
@@ -133,7 +176,8 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   function buzz(ms) { if (set.buzz && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
   function horn() { tone(196, 0.9, 'sawtooth', 0.22); setTimeout(function () { tone(147, 0.9, 'sawtooth', 0.22); }, 120); buzz([300, 120, 300]); }
   var wake = null; function wakeOn() { try { if (navigator.wakeLock && !wake) navigator.wakeLock.request('screen').then(function (w) { wake = w; w.addEventListener('release', function () { wake = null; }); }).catch(function () {}); } catch (e) {} }
-  function wakeOff() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+  function wakeOff() { if (set.wake) return; try { if (wake) wake.release(); } catch (e) {} wake = null; }
+  function wakeAlways() { if (set.wake && !document.hidden) wakeOn(); }
 
   /* ---------- timer ---------- */
   var tick = null, warned = false;
@@ -147,22 +191,27 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
     if (s <= 0) timeUp();
   }
   function timeUp() {
-    clearInterval(tick); G.left = 0; G.phase = 'summary'; save(); horn(); say('Time! ' + G.turnPts + (G.turnPts === 1 ? ' point' : ' points') + ' for ' + G.teams[G.up] + '.'); wakeOff(); render();
+    clearInterval(tick); G.left = 0; G.phase = 'summary'; G.cur = ''; save(); horn(); say('Time! ' + G.turnPts + (G.turnPts === 1 ? ' point' : ' points') + ' for ' + G.teams[G.up] + '.'); wakeOff(); render();
   }
 
   /* ---------- actions ---------- */
   function startTurn() {
     unlock(); snap();
     var s = G.carry && G.left > 0 ? G.left : set.secs; G.carry = false;
-    G.left = s; G.endsAt = Date.now() + s * 1000; G.phase = 'running'; G.turnPts = 0; G.turnSkips = 0; warned = s <= 10; save();
+    G.left = s; G.endsAt = Date.now() + s * 1000; G.phase = 'running'; G.turnPts = 0; G.turnSkips = 0; warned = s <= 10;
+    if (digital()) { if (!G.bowl.length) G.bowl = shuffle(G.words.slice()); draw(); }
+    save();
     tone(660, 0.12); setTimeout(function () { tone(990, 0.16); }, 130); buzz(60); wakeOn(); startTick(); render();
   }
-  function gotIt() { if (G.phase !== 'running') return; snap(); addPts(G.up, G.round, 1); G.turnPts++; save(); tone(1175, 0.09); buzz(25); render(); var el = $('pts' + G.up); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
-  function skipIt() { if (G.phase !== 'running') return; G.turnSkips++; tone(330, 0.1, 'triangle'); buzz(15); render(); }
+  function gotIt() { if (G.phase !== 'running') return; snap(); addPts(G.up, G.round, 1); G.turnPts++;
+    if (digital()) { var ix = G.bowl.indexOf(G.cur); if (ix >= 0) G.bowl.splice(ix, 1); if (!G.bowl.length) { save(); tone(1175, 0.09); bowlEmpty(true); return; } draw(); }
+    save(); tone(1175, 0.09); buzz(25); render(); var el = $('pts' + G.up); if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+  function skipIt() { if (G.phase !== 'running') return; G.turnSkips++; if (digital()) { draw(); save(); } tone(330, 0.1, 'triangle'); buzz(15); render(); }
   function pause() { if (G.phase !== 'running') return; G.left = secsLeft(); G.phase = 'paused'; clearInterval(tick); save(); wakeOff(); render(); }
   function resume() { if (G.phase !== 'paused') return; G.endsAt = Date.now() + G.left * 1000; G.phase = 'running'; save(); wakeOn(); startTick(); render(); }
-  function bowlEmpty() {
-    if (G.phase !== 'running' && G.phase !== 'paused') return; snap();
+  function bowlEmpty(auto) {
+    if (G.phase !== 'running' && G.phase !== 'paused') return; if (!auto) snap();
+    if (digital()) { G.bowl = shuffle(G.words.slice()); G.cur = ''; }
     var left = secsLeft(); clearInterval(tick); wakeOff();
     if (G.round + 1 >= set.rounds) { G.left = 0; finish(); return; }
     G.round++; G.left = left; G.carry = left > 0; G.phase = 'between'; save(); horn();
@@ -173,13 +222,13 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   function nextTeam() {
     snap(); if (G.players[G.up] && G.players[G.up].length) G.pidx[G.up]++;
     G.up = 1 - G.up; G.phase = 'ready'; G.left = set.secs; G.turnPts = 0; G.turnSkips = 0; save();
-    say(G.teams[G.up] + ', you’re up.' + (curPlayer(G.up) ? ' ' + curPlayer(G.up) + ' is giving clues.' : '')); render();
+    say(G.teams[G.up] + ', you\u2019re up.' + (curPlayer(G.up) ? ' ' + curPlayer(G.up) + ' is giving clues.' : '')); render();
   }
   function afterBetween() { /* same clue giver keeps going into the new round with leftover time */ startTurn(); }
   function finish() {
     G.over = true; G.phase = 'over'; save(); bookSave(); horn();
     var a = total(0), b = total(1), w = a === b ? -1 : (a > b ? 0 : 1);
-    say('Game over! ' + (w < 0 ? 'It’s a tie at ' + a + '.' : G.teams[w] + ' wins, ' + Math.max(a, b) + ' to ' + Math.min(a, b) + '.'));
+    say('Game over! ' + (w < 0 ? 'It\u2019s a tie at ' + a + '.' : G.teams[w] + ' wins, ' + Math.max(a, b) + ' to ' + Math.min(a, b) + '.'));
     render();
   }
   function bookSave() {
@@ -191,7 +240,8 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
   function newGame() {
     var old = JSON.stringify(G), had = G.pts[0].length || G.pts[1].length;
     if (had && !G.over && (total(0) || total(1))) bookSave();
-    clearInterval(tick); wakeOff(); G = blank(); hist = []; save(); render();
+    var keepWords = G.mode === 'digital' ? { words: G.words.slice(), theme: G.theme } : null;
+    clearInterval(tick); wakeOff(); G = blank(); if (keepWords && keepWords.words.length) { G.mode = 'digital'; G.words = keepWords.words; G.bowl = shuffle(G.words.slice()); G.theme = keepWords.theme; } hist = []; save(); render();
     toast('New game', function () { G = JSON.parse(old); save(); render(); });
   }
   function undo() { if (!hist.length) return; var cur = G.phase; G = JSON.parse(hist.pop()); if (G.phase === 'running') { G.endsAt = Date.now() + G.left * 1000; G.phase = 'paused'; } clearInterval(tick); save(); render(); toast('Undone'); }
@@ -201,25 +251,30 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
     var h = '', t;
     for (t = 0; t < 2; t++) {
       var rr = []; for (var r = 0; r < set.rounds; r++) rr.push(roundPts(t, r));
-      h += '<div class="tm' + (G.up === t && !G.over ? ' up' : '') + '"><div class="nm">' + esc(G.teams[t]) + '</div><div class="pt" id="pts' + t + '">' + total(t) + '</div><div class="rr">' + rr.join(' · ') + '</div></div>';
+      h += '<div class="tm' + (G.up === t && !G.over ? ' up' : '') + '"><div class="nm">' + esc(G.teams[t]) + '</div><div class="pt" id="pts' + t + '">' + total(t) + '</div><div class="rr">' + rr.join(' \u00B7 ') + '</div></div>';
     }
     $('score').innerHTML = h;
     var R = ROUNDS[Math.min(G.round, ROUNDS.length - 1)];
     $('round').innerHTML = G.over ? '<div class="rn">Final</div><div class="rt">Game over</div>' : '<div class="rn">Round ' + (G.round + 1) + ' of ' + set.rounds + '</div><div class="rt">' + esc(R.t) + '</div><div class="rd">' + esc(R.d) + '</div>';
     var st = '', who = curPlayer(G.up);
-    var whoHtml = '<div class="who"><div class="a">' + esc(G.teams[G.up]) + '</div><div class="b">' + (who ? esc(who) + ' gives clues' : 'You’re up') + '</div></div>';
-    if (G.phase === 'ready') st = whoHtml + clockHtml(set.secs) + '<button class="big" type="button" id="aStart">Start ' + set.secs + 's</button>' + smallRow(true);
-    else if (G.phase === 'running' || G.phase === 'paused') st = '<div class="turnpts">This turn: ' + G.turnPts + '</div>' + clockHtml(secsLeft()) +
+    var whoHtml = '<div class="who"><div class="a">' + esc(G.teams[G.up]) + '</div><div class="b">' + (who ? esc(who) + ' gives clues' : 'You\u2019re up') + '</div></div>';
+    if (G.phase === 'ready') st = whoHtml + clockHtml(set.secs) + '<button class="big" type="button" id="aStart">Start ' + set.secs + 's</button>' + bowlLine() + smallRow(true);
+    else if (G.phase === 'running' || G.phase === 'paused') st = (digital() ? '<div class="word"><div class="w">' + (G.phase === 'paused' ? 'Paused' : esc(G.cur)) + '</div><div class="c">' + G.bowl.length + ' left in the bowl \u00B7 this turn ' + G.turnPts + '</div></div>' : '<div class="turnpts">This turn: ' + G.turnPts + '</div>') + clockHtml(secsLeft()) +
       '<div class="row"><button class="skip" type="button" id="aSkip">Skip</button><button class="got" type="button" id="aGot">Got it!</button></div>' +
-      '<div class="small"><button class="sm" type="button" id="aPause">' + (G.phase === 'paused' ? 'Resume' : 'Pause') + '</button><button class="sm warn" type="button" id="aEmpty">Bowl’s empty</button><button class="sm" type="button" id="aUndo">Undo</button></div>';
+      '<div class="small"><button class="sm" type="button" id="aPause">' + (G.phase === 'paused' ? 'Resume' : 'Pause') + '</button>' + (digital() ? '' : '<button class="sm warn" type="button" id="aEmpty">Bowl\u2019s empty</button>') + '<button class="sm" type="button" id="aUndo">Undo</button></div>';
     else if (G.phase === 'summary') st = '<div class="sum"><div class="h">Time!</div><div class="note">' + esc(G.teams[G.up]) + ' this turn' + (G.turnSkips ? ' (' + G.turnSkips + ' skipped)' : '') + '</div><div class="adj"><button type="button" id="aMinus">−</button><b>' + G.turnPts + '</b><button type="button" id="aPlus">+</button></div><div class="note">Missed a tap? Fix it here before you pass the bowl.</div></div><button class="big" type="button" id="aNext">Pass to ' + esc(G.teams[1 - G.up]) + '</button>';
-    else if (G.phase === 'between') st = '<div class="sum"><div class="h">Bowl’s empty!</div><div class="note">Put every slip back in the bowl.<br>Round ' + (G.round + 1) + ': <b style="color:var(--gold2)">' + esc(ROUNDS[G.round].t) + '</b></div>' + (G.carry ? '<div class="note" style="margin-top:6px">' + esc(curPlayerOrTeam()) + ' keeps going with <b style="color:var(--cream)">' + G.left + 's</b> left.</div>' : '') + '</div>' +
+    else if (G.phase === 'between') st = '<div class="sum"><div class="h">Bowl\u2019s empty!</div><div class="note">' + (digital() ? 'Every word went back in the bowl.' : 'Put every slip back in the bowl.') + '<br>Round ' + (G.round + 1) + ': <b style="color:var(--gold2)">' + esc(ROUNDS[G.round].t) + '</b></div>' + (G.carry ? '<div class="note" style="margin-top:6px">' + esc(curPlayerOrTeam()) + ' keeps going with <b style="color:var(--cream)">' + G.left + 's</b> left.</div>' : '') + '</div>' +
       (G.carry ? '<button class="big" type="button" id="aCont">Keep going</button>' : '<button class="big" type="button" id="aNextR">Pass to ' + esc(G.teams[1 - G.up]) + '</button>') + smallRow(false);
     else if (G.phase === 'over') { var a = total(0), b = total(1), w = a === b ? -1 : (a > b ? 0 : 1);
-      st = '<div class="sum"><div class="h">' + (w < 0 ? 'It’s a tie!' : '♛ ' + esc(G.teams[w]) + ' wins!') + '</div><div class="note">' + a + ' to ' + b + '. Saved to the record book.</div></div><button class="big" type="button" id="aNew">New game</button><button class="sm" type="button" id="aBook" style="flex:0;min-width:200px">Open the record book</button>'; }
+      st = '<div class="sum"><div class="h">' + (w < 0 ? 'It\u2019s a tie!' : '\u265B ' + esc(G.teams[w]) + ' wins!') + '</div><div class="note">' + a + ' to ' + b + '. Saved to the record book.</div></div><button class="big" type="button" id="aNew">New game</button><button class="sm" type="button" id="aBook" style="flex:0;min-width:200px">Open the record book</button>'; }
     $('stage').innerHTML = st; paintClock();
   }
-  function smallRow(showEmpty) { return '<div class="small"><button class="sm" type="button" id="aUndo"' + (hist.length ? '' : ' disabled') + '>Undo</button></div>'; }
+  function bowlLine() {
+    if (G.round > 0 || G.pts[0].length || G.pts[1].length) return digital() ? '<div class="bowlline">Digital bowl: <b>' + G.words.length + ' words</b>' + (G.theme ? ' \u00B7 ' + esc(G.theme) : '') + '</div>' : '';
+    return digital() ? '<div class="bowlline">Digital bowl: <b>' + G.words.length + ' words</b>' + (G.theme ? ' \u00B7 ' + esc(G.theme) : '') + '<button type="button" id="aBowl">Change</button></div>'
+      : '<div class="bowlline">Using paper slips <button type="button" id="aBowl">Use the digital bowl</button></div>';
+  }
+  function smallRow(showEmpty) { return hist.length ? '<div class="small"><button class="sm" type="button" id="aUndo">Undo</button></div>' : ''; }
   function clockHtml(s) { return '<div class="clock" id="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#2A261D" stroke-width="9"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="#E0C27C" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="t" id="clockT">' + fmt(s) + '</div></div>'; }
   function fmt(s) { return s >= 60 ? Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) : String(s); }
   function paintClock() {
@@ -245,14 +300,27 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
       '<div class="note">3 = Describe, Act, One word. 4 adds Sounds only. 5 adds Under a sheet.</div>' +
       '<div class="cap">Sound</div><div class="li"><span>Voice callouts</span>' + segBtns('data-voice', [[1, 'On'], [0, 'Off']], set.voice ? 1 : 0) + '</div>' +
       '<div class="li"><span>Buzz</span>' + segBtns('data-buzz', [[1, 'On'], [0, 'Off']], set.buzz ? 1 : 0) + '</div>' +
+      '<div class="li"><span>Keep screen on</span>' + segBtns('data-wake', [[1, 'On'], [0, 'Off']], set.wake ? 1 : 0) + '</div>' +
+      '<div class="cap">Bowl</div><button class="btn sec" type="button" id="aBowl" style="margin-top:0">' + (digital() ? 'Change the digital bowl' : 'Use the digital bowl') + '</button>' +
       '<div class="cap">Game</div><button class="btn sec" type="button" id="sBook" style="margin-top:0">Record book</button><button class="btn dng" type="button" id="sNew">New game</button>';
+    openSheet(h);
+  }
+  var pickTheme = 'mix';
+  function bowlSheet() {
+    if (!WL) { openSheet('<div class="top"><h2>Digital bowl</h2><button class="x" type="button" data-close>&#10005;</button></div><p class="note">The word lists haven\u2019t loaded yet. Check the connection and tap again.</p>'); fetchWords(); return; }
+    var sea = seasonNow(), h = '<div class="top"><h2>Fill the bowl</h2><button class="x" type="button" data-close>&#10005;</button></div><p class="note" style="margin:0 0 8px">Pick a theme. The words stay hidden until the clue giver starts a turn.</p><div class="themes">';
+    h += '<button type="button" class="wide" data-theme="mix" aria-pressed="' + (pickTheme === 'mix') + '">No theme<small>A little of everything</small></button>';
+    sea.forEach(function (t) { h += '<button type="button" class="wide" data-theme="' + t.id + '" aria-pressed="' + (pickTheme === t.id) + '">' + esc(t.name) + '<small>This month only</small></button>'; });
+    (WL.themes || []).forEach(function (t) { h += '<button type="button" data-theme="' + t.id + '" aria-pressed="' + (pickTheme === t.id) + '">' + esc(t.name) + '</button>'; });
+    h += '</div><div class="cap">How many words</div><div class="li"><span>Words in the bowl</span>' + segBtns('data-count', [[20, '20'], [30, '30'], [40, '40'], [50, '50']], set.count) + '</div><button class="btn" type="button" id="bFill">Fill the bowl</button>' + (digital() ? '<button class="btn sec" type="button" id="aPaper">Go back to paper slips</button>' : '');
     openSheet(h);
   }
   function rulesSheet() {
     openSheet('<div class="top"><h2>How to play</h2><button class="x" type="button" data-close>&#10005;</button></div><div class="rule">' +
       '<p><b>Set up.</b> Everyone writes 3 to 5 words or names on slips of paper (people, movies, things, inside jokes), folds them and drops them in a bowl. Split into two teams.</p>' +
-      '<p><b>A turn.</b> One clue giver draws slips and tries to get their own team to guess as many as possible before the timer runs out. Tap <b>Got it!</b> for each one guessed (that slip stays out of the bowl). Tap <b>Skip</b> to pass one; put it back in the bowl. When time’s up, pass the bowl to the other team.</p>' +
-      '<p><b>Rounds.</b> The same slips are used every round. When the bowl is empty, tap <b>Bowl’s empty</b>, put every slip back, and the next round starts with the same clue giver using whatever time they had left.</p>' +
+      '<p><b>A turn.</b> One clue giver draws slips and tries to get their own team to guess as many as possible before the timer runs out. Tap <b>Got it!</b> for each one guessed (that slip stays out of the bowl). Tap <b>Skip</b> to pass one; put it back in the bowl. When time\u2019s up, pass the bowl to the other team.</p>' +
+      '<p><b>Digital bowl.</b> No paper? Tap <b>Use the digital bowl</b>, pick a theme (or no theme) and the phone fills a bowl with 40 words. Pass the phone to each clue giver: the word shows on screen, tap <b>Got it!</b> or <b>Skip</b> for the next one. When the bowl runs dry the next round starts on its own.</p>' +
+      '<p><b>Rounds.</b> The same slips are used every round. When the bowl is empty, tap <b>Bowl\u2019s empty</b>, put every slip back, and the next round starts with the same clue giver using whatever time they had left.</p>' +
       '<p><b>1. Describe it:</b> say anything but the word. <b>2. Act it out:</b> charades, no sounds. <b>3. One word:</b> exactly one word. Optional <b>4. Sounds only</b> and <b>5. Under a sheet</b>.</p>' +
       '<p><b>Scoring.</b> One point per slip guessed. Highest total after the last round wins. Missed a tap? Fix it on the Time! screen, or tap the scoreboard button to edit any round.</p></div>');
   }
@@ -281,6 +349,12 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
     if (id === 'aNew' || id === 'sNew') { closeSheet(); newGame(); return; }
     if (id === 'aBook' || id === 'sBook') { location.href = '../records/play.html?game=saladbowl'; return; }
     if (id === 'bSet') { settingsSheet(); return; }
+    if (id === 'aBowl') { bowlSheet(); return; }
+    if (id === 'aPaper') { closeSheet(); G.mode = 'paper'; G.words = []; G.bowl = []; G.cur = ''; G.theme = ''; set.mode = 'paper'; store(KS, set); save(); render(); return; }
+    if (b.hasAttribute('data-theme')) { pickTheme = b.getAttribute('data-theme'); bowlSheet(); return; }
+    if (b.hasAttribute('data-count')) { set.count = +b.getAttribute('data-count'); store(KS, set); bowlSheet(); return; }
+    if (id === 'bFill') { fillBowl(pickTheme, set.count); closeSheet(); render(); toast('Bowl filled: ' + G.words.length + ' words' + (G.theme ? ', ' + G.theme : '')); return; }
+    if (b.hasAttribute('data-wake')) { set.wake = b.getAttribute('data-wake') === '1'; store(KS, set); if (set.wake) wakeOn(); else { try { if (wake) wake.release(); } catch (x) {} wake = null; } settingsSheet(); return; }
     if (id === 'bScores') { scoresSheet(); return; }
     if (id === 'sRules') { rulesSheet(); return; }
     if (id === 'sTeams') {
@@ -294,7 +368,8 @@ table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:10px 6px;
     if (id === 'edSave') { snap(); Array.prototype.forEach.call(document.querySelectorAll('[data-ed]'), function (i) { var p = i.getAttribute('data-ed').split(':'), v = Math.max(0, parseInt(i.value, 10) || 0); while (G.pts[+p[0]].length <= +p[1]) G.pts[+p[0]].push(0); G.pts[+p[0]][+p[1]] = v; }); if (G.over) bookSave(); save(); render(); closeSheet(); toast('Scores updated', function () { undo(); }); return; }
     if (id === 'edEnd') { if (b.getAttribute('data-armed')) { closeSheet(); clearInterval(tick); finish(); } else { b.setAttribute('data-armed', '1'); b.textContent = 'Tap again to end the game'; } return; }
   });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && G.phase === 'running') { onTick(); if (G.phase === 'running') wakeOn(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { wakeAlways(); if (G.phase === 'running') { onTick(); if (G.phase === 'running') wakeOn(); } } });
+  document.addEventListener('pointerdown', wakeAlways, { passive: true });
 
   if (G.phase === 'running') { if (secsLeft() <= 0) timeUp(); else startTick(); }
   render();

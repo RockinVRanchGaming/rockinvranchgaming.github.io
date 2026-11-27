@@ -1,4 +1,4 @@
-var C='saladbowl-v1',F=['play.html','index.html','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest','../records/rvbook.js'];
+var C='saladbowl-v2',F=['play.html','words.json','index.html','icon-192.png','icon-512.png','apple-touch-icon.png','manifest.webmanifest','../records/rvbook.js'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf('saladbowl-')===0&&x!==C;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){if(e.request.method!=='GET'||e.request.headers.has('range'))return;e.respondWith(fetch(e.request).then(function(r){var cp=r.clone();caches.open(C).then(function(c){c.put(e.request,cp);});return r;}).catch(function(){return caches.match(e.request);}));});
